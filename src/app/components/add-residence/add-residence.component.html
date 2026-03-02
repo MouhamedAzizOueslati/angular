@@ -1,0 +1,30 @@
+<h3>Ajouter une résidence</h3>
+
+<p *ngIf="error">{{ error }}</p>
+
+<div>
+  <label>Nom</label>
+  <input type="text" [(ngModel)]="name" name="name" />
+</div>
+
+<div>
+  <label>Adresse</label>
+  <input type="text" [(ngModel)]="address" name="address" />
+</div>
+
+<div>
+  <label>Image (URL)</label>
+  <input type="text" [(ngModel)]="image" name="image" />
+</div>
+
+<div>
+  <label>Status</label>
+  <select [(ngModel)]="status" name="status">
+    <option value="AVAILABLE">Disponible</option>
+    <option value="RESERVED">Réservée</option>
+    <option value="MAINTENANCE">En maintenance</option>
+  </select>
+</div>
+
+<button type="button" (click)="save()">Enregistrer</button>
+

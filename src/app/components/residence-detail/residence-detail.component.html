@@ -1,0 +1,18 @@
+<div *ngIf="(residence$ | async) as r; else notFound">
+  <h3>Détails de la réservation #{{ r.id }}</h3>
+
+  <p><strong>Nom :</strong> {{ r.name }}</p>
+  <p><strong>Adresse :</strong> {{ r.address }}</p>
+  <p><strong>Status :</strong> {{ r.status }}</p>
+
+  <a routerLink="/list">Retour à la liste</a>
+</div>
+
+<ng-template #notFound>
+  <p *ngIf="error; else generic">{{ error }}</p>
+  <ng-template #generic>
+    <p>Réservation introuvable.</p>
+  </ng-template>
+  <a routerLink="/list">Retour à la liste</a>
+</ng-template>
+
